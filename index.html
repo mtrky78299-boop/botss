@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pro Bot | إدارة الحسابات الوهمية</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .landing {
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 30px;
+      padding: 60px 40px;
+      margin-bottom: 40px;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      margin-bottom: 30px;
+    }
+    .login-btn {
+      display: inline-block;
+      background: #5865F2;
+      color: white;
+      padding: 15px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 1.2rem;
+      font-weight: bold;
+      transition: transform 0.2s;
+    }
+    .login-btn:hover {
+      transform: scale(1.05);
+      background: #4752c4;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+    .feature {
+      background: rgba(255,255,255,0.1);
+      padding: 25px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+    }
+    .feature h3 {
+      margin-bottom: 10px;
+      color: #ffd93d;
+    }
+  </style>
+</head>
+<body>
+  <div class="container landing">
+    <div class="hero">
+      <h1>🛡️ Pro Bot</h1>
+      <p>نظام متكامل لكشف وحظر الحسابات الوهمية في سيرفرات ديسكورد</p>
+      <a href="/auth/discord" class="login-btn">🚀 تسجيل الدخول بـ Discord</a>
+    </div>
+    
+    <div class="features">
+      <div class="feature">
+        <h3>🔍 كشف متقدم</h3>
+        <p>يكشف الحسابات الجديدة والقديمة حسب عمر الحساب</p>
+      </div>
+      <div class="feature">
+        <h3>🔨 حظر فردي أو جماعي</h3>
+        <p>حظر الأعضاء يدوياً أو اختيار عدة أعضاء دفعة واحدة</p>
+      </div>
+      <div class="feature">
+        <h3>📊 سجل كامل</h3>
+        <p>توثيق جميع عمليات الحظر مع الأسباب والتواريخ</p>
+      </div>
+      <div class="feature">
+        <h3>⚙️ إعدادات لكل سيرفر</h3>
+        <p>كل سيرفر له إعداداته المستقلة (عمر الجدد، عمر القدماء)</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

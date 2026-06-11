@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pro Bot | لوحة التحكم</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🛡️ Pro Bot - لوحة التحكم</h1>
+      <div class="user-info" id="userInfo">
+        <span id="userName"></span>
+        <a href="/auth/logout" class="logout-btn">🚪 تسجيل خروج</a>
+      </div>
+    </header>
+
+    <!-- اختيار السيرفر -->
+    <div class="server-selector">
+      <label>اختر السيرفر:</label>
+      <select id="guildSelect">
+        <option value="">-- جاري التحميل --</option>
+      </select>
+      <button id="loadGuildBtn" class="load-btn">📂 تحميل البيانات</button>
+    </div>
+
+    <div id="dashboardContent" style="display:none;">
+      <!-- إحصائيات -->
+      <div class="stats-section">
+        <div class="stat-cards">
+          <div class="stat-card total"><h3>👥 إجمالي الأعضاء</h3><p id="totalCount">0</p></div>
+          <div class="stat-card fake"><h3>🆕 جدد</h3><p id="fakeCount">0</p></div>
+          <div class="stat-card old"><h3>📜 قدماء</h3><p id="oldCount">0</p></div>
+          <div class="stat-card normal"><h3>✅ عاديون</h3><p id="normalCount">0</p></div>
+        </div>
+      </div>
+
+      <!-- إعدادات السيرفر -->
+      <div class="settings-panel">
+        <h3>⚙️ إعدادات السيرفر</h3>
+        <div class="settings-grid">
+          <div><label>🆕 الحسابات الجديدة (أقل من):</label><input type="number" id="minAgeInput" min="0" max="30"><span>يوم</span></div>
+          <div><label>📜 الحسابات القديمة (أكثر من):</label><input type="number" id="maxAgeInput" min="1" max="365"><span>يوم</span></div>
+          <div><label>🤖 الحظر التلقائي:</label><input type="checkbox" id="autoBanInput"></div>
+          <div><label>📝 قناة السجلات:</label><input type="text" id="logChannelInput" placeholder="#channel-id"></div>
+        </div>
+        <button id="saveSettingsBtn" class="save-btn">💾 حفظ الإعدادات</button>
+      </div>
+
+      <!-- فلتر العرض -->
+      <div class="filter-section">
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">👥 الكل</button>
+          <button class="filter-btn" data-filter="fake">🆕 الجدد</button>
+          <button class="filter-btn" data-filter="old">📜 القدماء</button>
+          <button class="filter-btn" data-filter="normal">✅ العاديون</button>
+        </div>
+        <button id="banAllFilteredBtn" class="ban-all-btn" style="display:none;">🔨 حظر الكل في هذا الفلتر</button>
+      </div>
+
+      <!-- جدول الأعضاء -->
+      <div class="members-section">
+        <div class="table-controls">
+          <input type="text" id="searchMember" placeholder="🔍 بحث بالاسم أو المعرف...">
+          <span id="memberCount" class="member-count"></span>
+        </div>
+        <div class="table-container">
+          <table class="members-table">
+            <thead><tr><th><input type="checkbox" id="selectAllCheckbox"></th><th>الصورة</th><th>الاسم</th><th>المعرف</th><th>عمر الحساب</th><th>تاريخ الانضمام</th><th>الحالة</th><th>الإجراء</th></tr></thead>
+            <tbody id="membersTableBody"><tr><td colspan="8" class="loading">اختر سيرفر واضغط تحميل...</td></tr></tbody>
+          </table>
+        </div>
+        <div class="selected-actions"><span>✅ تم اختيار <span id="selectedCount">0</span> عضو</span><button id="banSelectedBtn" class="ban-selected-btn">🔨 حظر المختارين</button></div>
+      </div>
+
+      <!-- سجل الحظر -->
+      <div class="logs-section">
+        <h2>📋 سجل الحظر</h2>
+        <div class="logs-controls"><input type="text" id="searchLogs" placeholder="🔍 بحث..."><button id="refreshLogsBtn">🔄 تحديث</button></div>
+        <div class="table-container"><table class="logs-table"><thead><tr><th>اسم المستخدم</th><th>المعرف</th><th>عمر الحساب</th><th>السبب</th><th>بواسطة</th><th>التاريخ</th></tr></thead><tbody id="logsBody"><tr><td colspan="6" class="loading">جاري التحميل...</td></tr></tbody></table></div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
