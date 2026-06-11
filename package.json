@@ -1,0 +1,15 @@
+{
+  "name": "anti-fake-bot",
+  "version": "1.0.0",
+  "description": "Discord bot to detect fake accounts with web dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.14.1",
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "dotenv": "^16.3.1"
+  }
+}
